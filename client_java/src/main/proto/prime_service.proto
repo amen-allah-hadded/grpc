@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package prime;
+
+// Service definition
+service PrimeService {
+    // Unary RPC: Vérifier si un nombre est premier
+    rpc CheckPrime (PrimeRequest) returns (PrimeResponse) {}
+    
+    // Unary RPC: Obtenir les n premiers nombres premiers
+    rpc GetFirstPrimes (FirstPrimesRequest) returns (PrimesList) {}
+    
+    // Server streaming: Obtenir tous les nombres premiers dans un intervalle
+    rpc GetPrimesInRange (RangeRequest) returns (stream PrimeNumber) {}
+}
+
+// Message pour la requête de vérification
+message PrimeRequest {
+    int64 number = 1;
+}
+
+// Message pour la réponse de vérification
+message PrimeResponse {
+    bool is_prime = 1;
+    string factorization = 2;  // ex: "2*2*5*5" pour 100
+}
+
+// Message pour demander les n premiers nombres premiers
+message FirstPrimesRequest {
+    int32 count = 1;
+}
+
+// Message pour une liste de nombres premiers
+message PrimesList {
+    repeated int64 primes = 1;
+}
+
+// Message pour demander un intervalle
+message RangeRequest {
+    int64 min = 1;
+    int64 max = 2;
+}
+
+// Message pour un nombre premier (utilisé dans le streaming)
+message PrimeNumber {
+    int64 value = 1;
+}

@@ -1,0 +1,3 @@
+# Requirements for Python gRPC server
+grpcio
+grpcio-tools

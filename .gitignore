@@ -1,0 +1,30 @@
+# Build artifacts
+build/
+dist/
+*.o
+*.class
+*.jar
+*.exe
+*.out
+target/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependencies
+node_modules/
+vendor/
+.gradle/
+
+# Generated files
+*.pb.cc
+*.pb.h
+*.pb.java
+CMakeFiles/
+cmake_install.cmake
+Makefile
