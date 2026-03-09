@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package prime;
+
+// Needed for Android lite runtime — maps package to Java class
+option java_package = "com.example.primeclient.proto";
+option java_outer_classname = "PrimeServiceOuterClass";
+option java_multiple_files = false;
+
+// Service definition
+service PrimeService {
+    // Unary RPC: check if a number is prime
+    rpc CheckPrime (PrimeRequest) returns (PrimeResponse) {}
+    // Unary RPC: get the first n primes
+    rpc GetFirstPrimes (FirstPrimesRequest) returns (PrimesList) {}
+    // Server streaming: get all primes in a range
+    rpc GetPrimesInRange (RangeRequest) returns (stream PrimeNumber) {}
+}
+
+message PrimeRequest {
+    int64 number = 1;
+}
+
+message PrimeResponse {
+    bool is_prime = 1;
+    string factorization = 2;
+}
+
+message FirstPrimesRequest {
+    int32 count = 1;
+}
+
+message PrimesList {
+    repeated int64 primes = 1;
+}
+
+message RangeRequest {
+    int64 min = 1;
+    int64 max = 2;
+}
+
+message PrimeNumber {
+    int64 value = 1;
+}
